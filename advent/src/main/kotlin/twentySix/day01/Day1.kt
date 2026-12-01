@@ -9,12 +9,12 @@ fun main() {
 }
 
 fun countAndMultiplyMostCommonContainerIds(list: List<Int>) =
-    sortContainerIds(list, true).multiplyFirst3Ids()
+    sortContainerIds(list).take(3).multiplyFirst3Ids()
 
 fun countAndMultiplyLeastCommonContainerIds(list: List<Int>) =
-    sortContainerIds(list, false).multiplyFirst3Ids()
+    sortContainerIds(list).takeLast(3).multiplyFirst3Ids()
 
-private fun sortContainerIds(ids: List<Int>, ascending: Boolean): List<Int> {
+private fun sortContainerIds(ids: List<Int>): List<Int> {
     val containerMap = mutableMapOf<Int, Int>()
     ids.forEach {
         if (containerMap.contains(it)) {
@@ -24,21 +24,15 @@ private fun sortContainerIds(ids: List<Int>, ascending: Boolean): List<Int> {
             containerMap[it] = 1
         }
     }
-    return sortMap(ascending, containerMap)
+    return sortMap(containerMap)
 }
 
-private fun sortMap(ascending: Boolean, idMap: MutableMap<Int, Int>) = if (ascending) {
+private fun sortMap(idMap: MutableMap<Int, Int>) =
     idMap.toList()
         .sortedByDescending { (_, value) -> value }
         .toMap()
         .keys
         .toList()
-} else {
-    idMap.toList()
-        .sortedBy { (_, value) -> value }
-        .toMap()
-        .keys
-        .toList()
-}
+
 
 private fun List<Int>.multiplyFirst3Ids() = this[0] * this[1] * this[2]
