@@ -35,11 +35,11 @@ Elige **una** de estas opciones:
 ### 3. Usarla en una solución
 
 ```kotlin
-import utils.getInputLinesFromWeb
+import utils.getInput
 
 fun main() {
-    val lines: List<String> = getInputLinesFromWeb(1)        // año 2026, día 1
-    val old: List<String> = getInputLinesFromWeb(1, 2024)    // otro año
+    val lines: List<String> = getInput(1)        // año 2026, día 1
+    val old: List<String> = getInput(1, 2024)    // otro año
 }
 ```
 
@@ -56,4 +56,4 @@ Devuelve una línea por elemento, igual que `File.readLines()`: el salto de lín
 ### Buenas prácticas
 
 - **Trata la cookie como una contraseña:** da acceso a tu cuenta. No la subas al repositorio ni la escribas en el código.
-- **No abuses de la web.** Cada llamada a `getInputLinesFromWeb` hace una petición nueva. Si vas a ejecutar la solución muchas veces, guarda el input en `advent/src/main/resources/{año}/{día}/input.txt` y usa `getInputFileFromDayNumber`.
+- **No abuses de la web.** Cada llamada a `getInput` hace una petición nueva. Si vas a ejecutar la solución muchas veces, guarda el input en `advent/src/main/resources/{año}/{día}/input.txt` y usa `getInputFileFromDayNumber`.

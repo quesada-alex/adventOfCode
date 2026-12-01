@@ -8,7 +8,8 @@ import java.net.http.HttpResponse
 
 const val AOC_BASE_URL = "https://adventofcode.com"
 const val AOC_SESSION_ENV_VAR = "AOC_SESSION"
-const val AOC_SESSION_FILE = "advent/aoc-session.txt"
+const val AOC_SESSION_FILE = "aoc-session.txt"
+const val DEFAULT_YEAR = 2026
 
 private val httpClient: HttpClient = HttpClient.newHttpClient()
 
@@ -19,7 +20,7 @@ private val httpClient: HttpClient = HttpClient.newHttpClient()
  * in your browser while logged in). It is read from the `AOC_SESSION` environment variable if set,
  * otherwise from the git-ignored file `advent/aoc-session.txt`.
  */
-fun getInputLinesFromWeb(day: Int, year: Int): List<String> {
+fun getInput(day: Int, year: Int = DEFAULT_YEAR): List<String> {
     val session = getSessionCookie()
 
     val request = HttpRequest.newBuilder(URI.create("$AOC_BASE_URL/$year/day/$day/input"))
@@ -39,8 +40,8 @@ fun getInputLinesFromWeb(day: Int, year: Int): List<String> {
 
 private fun getSessionCookie(): String =
     System.getenv(AOC_SESSION_ENV_VAR)?.trim()?.takeIf { it.isNotEmpty() }
-        ?: File(AOC_SESSION_FILE).takeIf { it.isFile }?.readText()?.trim()?.takeIf { it.isNotEmpty() }
+        ?: moduleFile(AOC_SESSION_FILE).takeIf { it.isFile }?.readText()?.trim()?.takeIf { it.isNotEmpty() }
         ?: error(
             "No Advent of Code session cookie found: set $AOC_SESSION_ENV_VAR or put it in " +
-                File(AOC_SESSION_FILE).absolutePath
+                moduleFile(AOC_SESSION_FILE).absolutePath
         )
