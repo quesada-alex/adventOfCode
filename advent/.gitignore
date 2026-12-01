@@ -39,3 +39,5 @@ build/
 
 ### Mac OS ###
 .DS_Store
+### Advent of Code session cookie (secret) ###
+/aoc-session.txt
