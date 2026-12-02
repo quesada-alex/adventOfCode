@@ -3,8 +3,9 @@ package twentySix.day01
 import utils.getInput
 
 fun main() {
-    println("Part 1: " + countAndMultiplyMostCommonContainerIds(getInput(1).map { it.toInt() }))
-    println("Part 2: " + countAndMultiplyLeastCommonContainerIds(getInput(1).map { it.toInt() }))
+    val input = getInput(1).map { it.toInt() }
+    println("Part 1: " + countAndMultiplyMostCommonContainerIds(input))
+    println("Part 2: " + countAndMultiplyLeastCommonContainerIds(input))
 //    println("Example 1: " + countAndMultiplyMostCommonContainerIds(getExample1FileFromDayNumber(DAY_NUMBER, "2026").readLines()))
 }
 
