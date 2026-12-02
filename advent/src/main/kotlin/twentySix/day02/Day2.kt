@@ -3,7 +3,6 @@ package twentySix.day02
 import utils.getInput
 
 val input = getInput(2, 2026)[0]
-val waypointsOrder = mutableListOf("r", "v", "b", "g", "y", "o")
 
 fun main() {
     println("Example1: " + getTotalDistance("obbvb"))
